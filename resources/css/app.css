@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Design tokens. These are placeholder values (PRD Section 2.2) — swap the
+  values below once final JGLC brand assets (palette, type, logo) are
+  supplied. Nothing downstream should ever hard-code a color/font outside
+  of this file and tailwind.config.js.
+*/
+:root {
+    --color-primary: 23 42 94;         /* deep institutional navy */
+    --color-primary-dark: 13 24 58;
+    --color-primary-light: 224 229 245;
+
+    --color-accent: 191 90 12;         /* certificate / qualification accent */
+    --color-accent-light: 253 235 217;
+
+    --color-bg: 246 247 251;           /* app background */
+    --color-surface: 255 255 255;      /* card/panel surface */
+    --color-border: 226 230 238;
+
+    --color-text: 17 24 39;
+    --color-muted: 100 116 139;
+
+    --color-success: 21 128 61;
+    --color-success-light: 220 245 227;
+    --color-warning: 180 83 9;
+    --color-warning-light: 254 240 210;
+    --color-danger: 185 28 28;
+    --color-danger-light: 253 226 226;
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+    }
+    .btn-primary {
+        @apply btn bg-primary text-white hover:bg-primary-dark focus:ring-primary;
+    }
+    .btn-secondary {
+        @apply btn bg-white text-primary border border-border hover:bg-bg focus:ring-primary;
+    }
+    .btn-ghost {
+        @apply btn text-primary hover:bg-primary-light;
+    }
+    .card {
+        @apply bg-surface border border-border rounded-xl;
+    }
+    .pill {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide;
+    }
+    .qualification-label {
+        @apply text-accent text-xs font-bold uppercase tracking-wider;
+    }
+}
