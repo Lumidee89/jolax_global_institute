@@ -2,7 +2,7 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { formatCurrency, formatDuration } from '@/lib/format';
 
-export default function CourseShow({ course, isEnrolled }) {
+export default function CourseShow({ course, isEnrolled, subscriptionsEnabled }) {
     const { auth } = usePage().props;
 
     const enrolHref = !auth.user
@@ -50,6 +50,14 @@ export default function CourseShow({ course, isEnrolled }) {
                         <Link href={enrolHref} className="btn-primary mt-5 w-full">
                             {enrolLabel}
                         </Link>
+                        {subscriptionsEnabled && !isEnrolled && course.fee > 0 && (
+                            <p className="mt-3 text-center text-xs text-muted">
+                                Or get this and every other course with a{' '}
+                                <Link href={route('subscription.show')} className="font-semibold text-primary hover:underline">
+                                    subscription
+                                </Link>.
+                            </p>
+                        )}
                     </div>
                 </div>
             </section>

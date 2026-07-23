@@ -27,6 +27,10 @@ class SettingsController extends Controller
             'settlement_currency' => 'string|size:3',
             'ai_search_enabled' => 'boolean',
             'ai_recommendations_enabled' => 'boolean',
+            'subscriptions_enabled' => 'boolean',
+            'subscription_monthly_price' => 'required|numeric|min:0',
+            'subscription_yearly_price' => 'required|numeric|min:0',
+            'referral_reward_amount' => 'required|numeric|min:0',
         ]);
 
         $settings = PlatformSetting::current();

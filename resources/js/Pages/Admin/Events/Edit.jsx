@@ -16,7 +16,6 @@ export default function AdminEventEdit({ event }) {
         description: event?.description ?? '',
         type: event?.type ?? 'webinar',
         fee: event?.fee ?? 0,
-        currency: event?.currency ?? 'NGN',
         starts_at: toLocalInput(event?.starts_at),
         ends_at: toLocalInput(event?.ends_at),
         location: event?.location ?? 'Online',
@@ -74,14 +73,10 @@ export default function AdminEventEdit({ event }) {
                         <input type="datetime-local" value={data.ends_at} onChange={(e) => setData('ends_at', e.target.value)} className="mt-1 w-full rounded-md border-border text-sm focus:border-primary focus:ring-primary" />
                     </div>
                 </div>
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-2 gap-4">
                     <div>
-                        <label className="text-sm font-medium text-text">Fee</label>
+                        <label className="text-sm font-medium text-text">Fee (USD)</label>
                         <input type="number" min="0" value={data.fee} onChange={(e) => setData('fee', Number(e.target.value))} className="mt-1 w-full rounded-md border-border text-sm focus:border-primary focus:ring-primary" />
-                    </div>
-                    <div>
-                        <label className="text-sm font-medium text-text">Currency</label>
-                        <input value={data.currency} onChange={(e) => setData('currency', e.target.value)} className="mt-1 w-full rounded-md border-border text-sm focus:border-primary focus:ring-primary" />
                     </div>
                     <div>
                         <label className="text-sm font-medium text-text">Capacity</label>

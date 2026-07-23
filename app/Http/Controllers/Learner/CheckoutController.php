@@ -9,6 +9,7 @@ use App\Models\Enrollment;
 use App\Models\Order;
 use App\Payments\ChargeRequest;
 use App\Payments\PaymentManager;
+use App\Services\ReferralService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -19,7 +20,7 @@ use Inertia\Response;
 
 class CheckoutController extends Controller
 {
-    public function __construct(private readonly PaymentManager $payments)
+    public function __construct(private readonly PaymentManager $payments, private readonly ReferralService $referrals)
     {
     }
 
@@ -31,6 +32,12 @@ class CheckoutController extends Controller
             return redirect()->route('learning.index')->with('success', 'You are already enrolled in this course.');
         }
 
+        if (Auth::user()->hasActiveSubscription()) {
+            $course->enrollmentFor(Auth::user());
+
+            return redirect()->route('learning.index')->with('success', 'This course is included in your subscription — you\'re enrolled.');
+        }
+
         return Inertia::render('Learner/Checkout', [
             'course' => [
                 'title' => $course->title,
@@ -40,6 +47,7 @@ class CheckoutController extends Controller
                 'duration_text' => $course->duration_text,
             ],
             'gateways' => $this->payments->available(),
+            'walletBalance' => (float) Auth::user()->wallet_balance,
         ]);
     }
 
@@ -54,6 +62,7 @@ class CheckoutController extends Controller
         $data = $request->validate([
             'gateway' => 'required|string',
             'coupon_code' => 'nullable|string',
+            'use_wallet' => 'boolean',
         ]);
 
         $subtotal = (float) $course->fee;
@@ -69,42 +78,53 @@ class CheckoutController extends Controller
             }
         }
 
+        $walletApplied = 0;
+        if (! empty($data['use_wallet'])) {
+            $walletApplied = min((float) Auth::user()->wallet_balance, max(0, $subtotal - $discount));
+        }
+
+        $total = max(0, $subtotal - $discount - $walletApplied);
+
         $order = Order::create([
             'order_number' => 'ORD-'.Str::upper(Str::random(10)),
             'user_id' => Auth::id(),
             'course_id' => $course->id,
             'coupon_id' => $coupon?->id,
             'subtotal' => $subtotal,
-            'discount' => $discount,
-            'total' => max(0, $subtotal - $discount),
+            'discount' => $discount + $walletApplied,
+            'total' => $total,
             'currency' => $course->currency,
             'gateway' => $data['gateway'],
         ]);
 
-        $gateway = $this->payments->get($data['gateway']);
-        $result = $gateway->charge(new ChargeRequest(
-            amount: (float) $order->total,
-            currency: $order->currency,
-            reference: $order->order_number,
-            description: $course->title,
-        ));
+        $result = null;
 
-        if (! $result->success) {
-            $order->update(['status' => 'failed']);
+        if ($total > 0) {
+            $gateway = $this->payments->get($data['gateway']);
+            $result = $gateway->charge(new ChargeRequest(
+                amount: (float) $order->total,
+                currency: $order->currency,
+                reference: $order->order_number,
+                description: $course->title,
+            ));
 
-            return back()->with('error', $result->message ?? 'Payment could not be completed.');
+            if (! $result->success) {
+                $order->update(['status' => 'failed']);
+
+                return back()->with('error', $result->message ?? 'Payment could not be completed.');
+            }
+
+            if ($result->redirectUrl) {
+                $order->update(['gateway_reference' => $result->reference]);
+
+                return redirect()->away($result->redirectUrl);
+            }
         }
 
-        if ($result->redirectUrl) {
-            $order->update(['gateway_reference' => $result->reference]);
-
-            return redirect()->away($result->redirectUrl);
-        }
-
-        DB::transaction(function () use ($order, $course, $coupon, $result) {
+        DB::transaction(function () use ($order, $course, $coupon, $result, $walletApplied) {
             $order->update([
                 'status' => 'paid',
-                'gateway_reference' => $result->reference,
+                'gateway_reference' => $result?->reference ?? $order->order_number,
                 'paid_at' => now(),
             ]);
 
@@ -118,7 +138,13 @@ class CheckoutController extends Controller
             );
 
             $coupon?->increment('used_count');
+
+            if ($walletApplied > 0) {
+                Auth::user()->decrement('wallet_balance', $walletApplied);
+            }
         });
+
+        $this->referrals->rewardFirstPayment(Auth::user()->fresh(), "Course purchase: {$course->title}");
 
         return redirect()->route('checkout.receipt', $order->id);
     }

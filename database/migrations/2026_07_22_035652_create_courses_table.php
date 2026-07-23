@@ -29,7 +29,7 @@ return new class extends Migration
             $table->unsignedInteger('expected_hours')->nullable();
 
             $table->decimal('fee', 10, 2)->default(0);
-            $table->string('currency', 3)->default('NGN');
+            $table->string('currency', 3)->default('USD');
 
             $table->enum('status', ['draft', 'review', 'scheduled', 'published', 'closed', 'archived'])->default('draft');
             $table->enum('delivery_mode', ['self_paced', 'cohort', 'hybrid'])->default('self_paced');

@@ -47,7 +47,7 @@ class CourseController extends Controller
             'code' => Course::generateUniqueCode(),
             'slug' => Course::generateUniqueSlug($data['title']),
             'instructor_id' => Auth::id(),
-            'currency' => 'NGN',
+            'currency' => 'USD',
             'status' => 'draft',
             'pass_mark' => 70,
             'max_attempts' => 3,

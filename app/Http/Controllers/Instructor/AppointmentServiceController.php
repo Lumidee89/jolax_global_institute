@@ -65,14 +65,17 @@ class AppointmentServiceController extends Controller
 
     private function validated(Request $request): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'type' => 'required|in:mentorship,consulting',
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'fee' => 'required|numeric|min:0',
-            'currency' => 'required|string|size:3',
             'duration_minutes' => 'required|integer|min:5',
             'is_active' => 'boolean',
         ]);
+
+        $data['currency'] = 'USD';
+
+        return $data;
     }
 }

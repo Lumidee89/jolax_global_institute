@@ -18,7 +18,7 @@ export default function AdminEnrollmentsIndex({ orders, enrollments, totals }) {
             <Head title="Admin — Enrolments" />
 
             <div className="grid gap-4 sm:grid-cols-3">
-                <StatTile label="Total Revenue (NGN)" value={formatCurrency(totals.revenue)} accent="primary" />
+                <StatTile label="Total Revenue (USD)" value={formatCurrency(totals.revenue)} accent="primary" />
                 <StatTile label="Paid Orders" value={totals.paidOrders} accent="success" />
                 <StatTile label="Refunded Orders" value={totals.refundedOrders} accent="danger" />
             </div>

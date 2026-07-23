@@ -10,8 +10,10 @@ use App\Http\Controllers\Admin\OrganisationEnquiryController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductOrderController;
+use App\Http\Controllers\Admin\ReferralController;
 use App\Http\Controllers\Admin\ResourceController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\SubscriptionController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -67,6 +69,9 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 
         Route::get('/product-orders', [ProductOrderController::class, 'index'])->name('product-orders.index');
         Route::patch('/product-orders/{order}/shipping', [ProductOrderController::class, 'updateShipping'])->name('product-orders.shipping');
+
+        Route::get('/subscriptions', [SubscriptionController::class, 'index'])->name('subscriptions.index');
+        Route::get('/referrals', [ReferralController::class, 'index'])->name('referrals.index');
     });
 
     Route::middleware('role:Super Administrator|Academic Administrator|Assessor')->group(function () {

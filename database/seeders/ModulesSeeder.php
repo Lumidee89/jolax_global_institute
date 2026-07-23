@@ -93,7 +93,7 @@ class ModulesSeeder extends Seeder
             [
                 'title' => 'Global Sustainability Summit: Governance & Policy',
                 'type' => 'conference',
-                'fee' => 45000,
+                'fee' => 45,
                 'starts_at' => now()->addDays(30)->setTime(9, 0),
                 'location' => 'London, UK',
                 'capacity' => 12,
@@ -102,7 +102,7 @@ class ModulesSeeder extends Seeder
             [
                 'title' => 'Adaptive EQ for C-Suite Resilience',
                 'type' => 'masterclass',
-                'fee' => 25000,
+                'fee' => 25,
                 'starts_at' => now()->addDays(18)->setTime(15, 30),
                 'location' => 'Online',
                 'capacity' => 40,
@@ -118,7 +118,7 @@ class ModulesSeeder extends Seeder
                     'description' => $event['description'],
                     'type' => $event['type'],
                     'fee' => $event['fee'],
-                    'currency' => 'NGN',
+                    'currency' => 'USD',
                     'starts_at' => $event['starts_at'],
                     'ends_at' => (clone $event['starts_at'])->addHours(2),
                     'location' => $event['location'],
@@ -188,22 +188,22 @@ class ModulesSeeder extends Seeder
             [
                 'title' => 'The Architecture of Authority (E-Book)',
                 'type' => 'digital',
-                'price' => 12000,
+                'price' => 12,
                 'description' => 'Yemi Adebanjo\'s seminal work on executive strategy and institutional development.',
             ],
             [
                 'title' => 'Global Governance in the Digital Age (E-Book)',
                 'type' => 'digital',
-                'price' => 12000,
+                'price' => 12,
                 'description' => 'A practitioner\'s guide to governance frameworks for digitally-transformed institutions.',
             ],
             [
                 'title' => 'JGLC Leadership Field Journal (Printed Edition)',
                 'type' => 'physical',
-                'price' => 18000,
+                'price' => 18,
                 'description' => 'A hardcover structured journal for executive reflection, goal-setting, and leadership review.',
                 'stock' => 50,
-                'shipping_cost' => 3500,
+                'shipping_cost' => 3.50,
             ],
         ];
 
@@ -223,7 +223,7 @@ class ModulesSeeder extends Seeder
                     'description' => $product['description'],
                     'type' => $product['type'],
                     'price' => $product['price'],
-                    'currency' => 'NGN',
+                    'currency' => 'USD',
                     'file_path' => $filePath,
                     'stock' => $product['stock'] ?? null,
                     'shipping_cost' => $product['shipping_cost'] ?? null,
@@ -240,7 +240,7 @@ class ModulesSeeder extends Seeder
             [
                 'description' => 'A one-on-one session to discuss institutional governance challenges specific to your organisation.',
                 'fee' => 0,
-                'currency' => 'NGN',
+                'currency' => 'USD',
                 'duration_minutes' => 30,
                 'is_active' => true,
             ]
@@ -250,8 +250,8 @@ class ModulesSeeder extends Seeder
             ['faculty_id' => $faculty->id, 'type' => 'consulting', 'title' => 'Strategic Leadership Consulting'],
             [
                 'description' => 'A focused strategic consulting session for individual executives navigating a leadership transition.',
-                'fee' => 75000,
-                'currency' => 'NGN',
+                'fee' => 75,
+                'currency' => 'USD',
                 'duration_minutes' => 45,
                 'is_active' => true,
             ]

@@ -9,7 +9,6 @@ export default function AdminProductEdit({ product }) {
         description: product?.description ?? '',
         type: product?.type ?? 'digital',
         price: product?.price ?? 0,
-        currency: product?.currency ?? 'NGN',
         stock: product?.stock ?? '',
         shipping_cost: product?.shipping_cost ?? '',
         is_published: product?.is_published ?? true,
@@ -49,7 +48,7 @@ export default function AdminProductEdit({ product }) {
                         </select>
                     </div>
                     <div>
-                        <label className="text-sm font-medium text-text">Price</label>
+                        <label className="text-sm font-medium text-text">Price (USD)</label>
                         <input type="number" min="0" value={data.price} onChange={(e) => setData('price', Number(e.target.value))} className="mt-1 w-full rounded-md border-border text-sm focus:border-primary focus:ring-primary" />
                     </div>
                 </div>
@@ -60,7 +59,7 @@ export default function AdminProductEdit({ product }) {
                             <input type="number" min="0" value={data.stock} onChange={(e) => setData('stock', e.target.value)} className="mt-1 w-full rounded-md border-border text-sm focus:border-primary focus:ring-primary" />
                         </div>
                         <div>
-                            <label className="text-sm font-medium text-text">Shipping Cost</label>
+                            <label className="text-sm font-medium text-text">Shipping Cost (USD)</label>
                             <input type="number" min="0" value={data.shipping_cost} onChange={(e) => setData('shipping_cost', e.target.value)} className="mt-1 w-full rounded-md border-border text-sm focus:border-primary focus:ring-primary" />
                         </div>
                     </div>

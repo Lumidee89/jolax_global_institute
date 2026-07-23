@@ -15,7 +15,7 @@ return new class extends Migration
             $table->foreignId('product_id')->constrained()->cascadeOnDelete();
             $table->unsignedInteger('quantity')->default(1);
             $table->decimal('total', 10, 2);
-            $table->string('currency', 3)->default('NGN');
+            $table->string('currency', 3)->default('USD');
 
             $table->string('gateway')->default('manual');
             $table->string('gateway_reference')->nullable();

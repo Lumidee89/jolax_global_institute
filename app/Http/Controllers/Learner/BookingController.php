@@ -7,6 +7,7 @@ use App\Models\AppointmentBooking;
 use App\Models\AppointmentSlot;
 use App\Payments\ChargeRequest;
 use App\Payments\PaymentManager;
+use App\Services\ReferralService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -15,7 +16,7 @@ use Inertia\Response;
 
 class BookingController extends Controller
 {
-    public function __construct(private readonly PaymentManager $payments)
+    public function __construct(private readonly PaymentManager $payments, private readonly ReferralService $referrals)
     {
     }
 
@@ -73,6 +74,10 @@ class BookingController extends Controller
             'amount_paid' => $amountPaid,
             'gateway_reference' => $reference,
         ]);
+
+        if ($amountPaid > 0) {
+            $this->referrals->rewardFirstPayment(Auth::user(), "Booking: {$service->title}");
+        }
 
         return redirect()->route('bookings.index')->with('success', 'Your session is booked.');
     }

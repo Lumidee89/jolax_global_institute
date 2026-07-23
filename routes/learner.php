@@ -6,6 +6,8 @@ use App\Http\Controllers\Learner\CheckoutController;
 use App\Http\Controllers\Learner\CourseWorkspaceController;
 use App\Http\Controllers\Learner\DashboardController;
 use App\Http\Controllers\Learner\MyLearningController;
+use App\Http\Controllers\Learner\ReferralController;
+use App\Http\Controllers\Learner\SubscriptionController;
 use Illuminate\Support\Facades\Route;
 
 // Any authenticated user may enrol, learn, and hold certificates — role
@@ -29,4 +31,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout/{course:slug}', [CheckoutController::class, 'show'])->name('checkout.show');
     Route::post('/checkout/{course:slug}', [CheckoutController::class, 'process'])->name('checkout.process');
     Route::get('/orders/{order}/receipt', [CheckoutController::class, 'receipt'])->name('checkout.receipt');
+
+    Route::post('/subscribe', [SubscriptionController::class, 'process'])->name('subscription.process');
+    Route::post('/subscribe/cancel', [SubscriptionController::class, 'cancel'])->name('subscription.cancel');
+
+    Route::get('/referrals', [ReferralController::class, 'index'])->name('referrals.index');
 });

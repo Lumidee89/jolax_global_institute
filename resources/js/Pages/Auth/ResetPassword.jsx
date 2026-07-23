@@ -25,7 +25,10 @@ export default function ResetPassword({ token, email }) {
         <GuestLayout>
             <Head title="Reset Password" />
 
-            <form onSubmit={submit}>
+            <p className="qualification-label">Account Recovery</p>
+            <h1 className="mt-1 font-display text-2xl font-bold text-text">Choose a new password</h1>
+
+            <form onSubmit={submit} className="mt-6">
                 <div>
                     <InputLabel htmlFor="email" value="Email" />
 

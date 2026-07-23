@@ -15,7 +15,7 @@ return new class extends Migration
             $table->text('description');
             $table->enum('type', ['digital', 'physical'])->default('digital');
             $table->decimal('price', 10, 2);
-            $table->string('currency', 3)->default('NGN');
+            $table->string('currency', 3)->default('USD');
             $table->string('file_path')->nullable(); // digital products: available immediately after payment
             $table->unsignedInteger('stock')->nullable(); // physical products
             $table->decimal('shipping_cost', 10, 2)->nullable();

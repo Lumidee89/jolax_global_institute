@@ -61,16 +61,19 @@ class ProductController extends Controller
 
     private function validated(Request $request): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'type' => 'required|in:digital,physical',
             'price' => 'required|numeric|min:0',
-            'currency' => 'required|string|size:3',
             'stock' => 'nullable|integer|min:0',
             'shipping_cost' => 'nullable|numeric|min:0',
             'is_published' => 'boolean',
             'file' => 'nullable|file|max:51200',
         ]);
+
+        $data['currency'] = 'USD';
+
+        return $data;
     }
 }

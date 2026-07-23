@@ -1,9 +1,10 @@
-export function formatCurrency(amount, currency = 'NGN') {
+export function formatCurrency(amount, currency = 'USD') {
     const value = Number(amount ?? 0);
-    return new Intl.NumberFormat('en-NG', {
+    return new Intl.NumberFormat('en-US', {
         style: 'currency',
         currency,
-        maximumFractionDigits: 0,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
     }).format(value);
 }
 

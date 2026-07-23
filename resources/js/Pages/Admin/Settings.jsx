@@ -9,8 +9,6 @@ const LANGUAGES = [
     { code: 'es', label: 'Spanish' },
 ];
 
-const CURRENCIES = ['NGN', 'USD', 'EUR', 'GBP'];
-
 export default function AdminSettings({ settings }) {
     const { auth, flash } = usePage().props;
     const { data, setData, patch, processing, recentlySuccessful } = useForm({
@@ -19,18 +17,16 @@ export default function AdminSettings({ settings }) {
         settlement_currency: settings.settlement_currency,
         ai_search_enabled: settings.ai_search_enabled,
         ai_recommendations_enabled: settings.ai_recommendations_enabled,
+        subscriptions_enabled: settings.subscriptions_enabled,
+        subscription_monthly_price: settings.subscription_monthly_price,
+        subscription_yearly_price: settings.subscription_yearly_price,
+        referral_reward_amount: settings.referral_reward_amount,
     });
 
     function toggleLanguage(code) {
         setData('enabled_languages', data.enabled_languages.includes(code)
             ? data.enabled_languages.filter((c) => c !== code)
             : [...data.enabled_languages, code]);
-    }
-
-    function toggleCurrency(code) {
-        setData('display_currencies', data.display_currencies.includes(code)
-            ? data.display_currencies.filter((c) => c !== code)
-            : [...data.display_currencies, code]);
     }
 
     function submit(e) {
@@ -96,33 +92,67 @@ export default function AdminSettings({ settings }) {
                 <div className="card p-6">
                     <p className="text-xs font-semibold uppercase tracking-wide text-accent">Monetary Controls</p>
                     <p className="mt-1 font-display font-semibold text-text">Currency Protocol</p>
-                    <div className="mt-4">
-                        <label className="text-xs uppercase text-muted">Authoritative Settlement Currency</label>
-                        <select
-                            value={data.settlement_currency}
-                            onChange={(e) => setData('settlement_currency', e.target.value)}
-                            className="mt-1 w-full rounded-md border-border text-sm focus:border-primary focus:ring-primary"
-                        >
-                            {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
-                        </select>
+                    <div className="mt-4 flex items-center justify-between rounded-md border border-border px-3 py-2.5">
+                        <span className="text-sm text-text">Settlement Currency</span>
+                        <span className="pill bg-primary-light text-primary">USD</span>
                     </div>
-                    <div className="mt-4">
-                        <label className="text-xs uppercase text-muted">Active Display Currencies</label>
-                        <div className="mt-2 flex flex-wrap gap-2">
-                            {CURRENCIES.map((c) => (
-                                <button
-                                    type="button"
-                                    key={c}
-                                    onClick={() => toggleCurrency(c)}
-                                    className={`pill border ${
-                                        data.display_currencies.includes(c) ? 'border-primary bg-primary-light text-primary' : 'border-border text-muted'
-                                    }`}
-                                >
-                                    {c}
-                                </button>
-                            ))}
+                    <p className="mt-3 text-xs text-muted">
+                        Every price, charge, and payout on the platform settles in US Dollars — this is fixed, not configurable.
+                    </p>
+                </div>
+
+                <div className="card p-6">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-accent">Growth</p>
+                    <p className="mt-1 font-display font-semibold text-text">Subscriptions</p>
+                    <label className="mt-4 flex items-center justify-between rounded-md border border-border px-3 py-2.5">
+                        <span className="text-sm text-text">Enable Subscriptions</span>
+                        <input
+                            type="checkbox"
+                            checked={data.subscriptions_enabled}
+                            onChange={(e) => setData('subscriptions_enabled', e.target.checked)}
+                            className="rounded border-border text-primary focus:ring-primary"
+                        />
+                    </label>
+                    <div className="mt-3 grid grid-cols-2 gap-3">
+                        <div>
+                            <label className="text-xs uppercase text-muted">Monthly Price (USD)</label>
+                            <input
+                                type="number" min="0" step="0.01"
+                                value={data.subscription_monthly_price}
+                                onChange={(e) => setData('subscription_monthly_price', e.target.value)}
+                                className="mt-1 w-full rounded-md border-border text-sm focus:border-primary focus:ring-primary"
+                            />
+                        </div>
+                        <div>
+                            <label className="text-xs uppercase text-muted">Yearly Price (USD)</label>
+                            <input
+                                type="number" min="0" step="0.01"
+                                value={data.subscription_yearly_price}
+                                onChange={(e) => setData('subscription_yearly_price', e.target.value)}
+                                className="mt-1 w-full rounded-md border-border text-sm focus:border-primary focus:ring-primary"
+                            />
                         </div>
                     </div>
+                    <p className="mt-3 text-xs text-muted">
+                        A subscriber gets access to every published course for as long as their subscription is active.
+                    </p>
+                </div>
+
+                <div className="card p-6">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-accent">Growth</p>
+                    <p className="mt-1 font-display font-semibold text-text">Referral Program</p>
+                    <div className="mt-4">
+                        <label className="text-xs uppercase text-muted">Reward per Referral (USD)</label>
+                        <input
+                            type="number" min="0" step="0.01"
+                            value={data.referral_reward_amount}
+                            onChange={(e) => setData('referral_reward_amount', e.target.value)}
+                            className="mt-1 w-full rounded-md border-border text-sm focus:border-primary focus:ring-primary"
+                        />
+                    </div>
+                    <p className="mt-3 text-xs text-muted">
+                        Credited as wallet balance to the referrer the first time the person they referred pays for anything on the platform.
+                    </p>
                 </div>
 
                 <div className="card p-6">

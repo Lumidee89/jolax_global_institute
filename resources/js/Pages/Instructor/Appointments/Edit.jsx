@@ -56,7 +56,6 @@ export default function InstructorAppointmentEdit({ service }) {
         title: service?.title ?? '',
         description: service?.description ?? '',
         fee: service?.fee ?? 0,
-        currency: service?.currency ?? 'NGN',
         duration_minutes: service?.duration_minutes ?? 30,
         is_active: service?.is_active ?? true,
     });
@@ -96,15 +95,9 @@ export default function InstructorAppointmentEdit({ service }) {
                     <label className="text-sm font-medium text-text">Description</label>
                     <textarea rows={3} value={data.description} onChange={(e) => setData('description', e.target.value)} className="mt-1 w-full rounded-md border-border text-sm focus:border-primary focus:ring-primary" />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                    <div>
-                        <label className="text-sm font-medium text-text">Fee (0 = free)</label>
-                        <input type="number" min="0" value={data.fee} onChange={(e) => setData('fee', Number(e.target.value))} className="mt-1 w-full rounded-md border-border text-sm focus:border-primary focus:ring-primary" />
-                    </div>
-                    <div>
-                        <label className="text-sm font-medium text-text">Currency</label>
-                        <input value={data.currency} onChange={(e) => setData('currency', e.target.value)} className="mt-1 w-full rounded-md border-border text-sm focus:border-primary focus:ring-primary" />
-                    </div>
+                <div>
+                    <label className="text-sm font-medium text-text">Fee in USD (0 = free)</label>
+                    <input type="number" min="0" value={data.fee} onChange={(e) => setData('fee', Number(e.target.value))} className="mt-1 w-full rounded-md border-border text-sm focus:border-primary focus:ring-primary" />
                 </div>
                 <label className="flex items-center gap-2 text-sm text-text">
                     <input type="checkbox" checked={data.is_active} onChange={(e) => setData('is_active', e.target.checked)} className="rounded border-border text-primary focus:ring-primary" />

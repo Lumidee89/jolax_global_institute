@@ -76,17 +76,20 @@ class EventController extends Controller
 
     private function validated(Request $request): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'type' => 'required|in:webinar,masterclass,conference,workshop',
             'fee' => 'required|numeric|min:0',
-            'currency' => 'required|string|size:3',
             'starts_at' => 'required|date',
             'ends_at' => 'nullable|date|after:starts_at',
             'location' => 'nullable|string|max:255',
             'capacity' => 'nullable|integer|min:1',
             'status' => 'required|in:draft,published,cancelled,completed',
         ]);
+
+        $data['currency'] = 'USD';
+
+        return $data;
     }
 }

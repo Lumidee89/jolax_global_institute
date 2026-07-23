@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\PlatformSetting;
 use App\Models\ThematicField;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -52,6 +53,8 @@ class CourseCatalogueController extends Controller
                 'field' => $fieldSlug ?? '',
                 'sort' => $sort,
             ],
+            'subscriptionsEnabled' => PlatformSetting::current()->subscriptions_enabled,
+            'hasActiveSubscription' => (bool) auth()->user()?->hasActiveSubscription(),
         ]);
     }
 
@@ -61,9 +64,11 @@ class CourseCatalogueController extends Controller
 
         $course->load(['thematicField', 'instructor', 'modules.lessons']);
 
-        $enrollment = auth()->check()
-            ? $course->enrollments()->where('user_id', auth()->id())->first()
-            : null;
+        $user = auth()->user();
+        $isEnrolled = $user && (
+            $course->enrollments()->where('user_id', $user->id)->exists()
+            || $user->hasActiveSubscription()
+        );
 
         return Inertia::render('Public/Courses/Show', [
             'course' => [
@@ -96,7 +101,8 @@ class CourseCatalogueController extends Controller
                     ]),
                 ]),
             ],
-            'isEnrolled' => (bool) $enrollment,
+            'isEnrolled' => $isEnrolled,
+            'subscriptionsEnabled' => PlatformSetting::current()->subscriptions_enabled,
         ]);
     }
 }

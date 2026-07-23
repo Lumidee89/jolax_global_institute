@@ -3,7 +3,7 @@ import { useState } from 'react';
 import PublicLayout from '@/Layouts/PublicLayout';
 import CourseCard from '@/Components/Shared/CourseCard';
 
-export default function CoursesIndex({ courses, fields, filters }) {
+export default function CoursesIndex({ courses, fields, filters, subscriptionsEnabled, hasActiveSubscription }) {
     const [q, setQ] = useState(filters.q);
 
     function applyFilters(next) {
@@ -39,6 +39,15 @@ export default function CoursesIndex({ courses, fields, filters }) {
                         <button type="submit" className="btn-primary shrink-0">Search</button>
                     </form>
                 </div>
+
+                {subscriptionsEnabled && !hasActiveSubscription && (
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-primary-light px-5 py-4">
+                        <p className="text-sm text-primary">
+                            <span className="font-semibold">Every course, one subscription.</span> Unlock the entire catalogue with a monthly or yearly plan.
+                        </p>
+                        <Link href={route('subscription.show')} className="btn-primary shrink-0">Subscribe</Link>
+                    </div>
+                )}
 
                 <div className="mt-10 grid gap-8 lg:grid-cols-4">
                     <aside className="lg:col-span-1">

@@ -18,7 +18,7 @@ export default function AdminDashboard({ stats, recentOrders }) {
                 <StatTile label="Total Learners" value={stats.totalLearners} accent="primary" />
                 <StatTile label="Active Courses" value={stats.activeCourses} accent="accent" />
                 <StatTile label="Total Enrolments" value={stats.totalEnrolments} accent="success" />
-                <StatTile label="Revenue (NGN)" value={formatCurrency(stats.revenue)} accent="primary" />
+                <StatTile label="Revenue (USD)" value={formatCurrency(stats.revenue)} accent="primary" />
             </div>
 
             <div className="card mt-8 p-6">

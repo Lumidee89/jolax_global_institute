@@ -19,19 +19,22 @@ export default function ForgotPassword({ status }) {
         <GuestLayout>
             <Head title="Forgot Password" />
 
-            <div className="mb-4 text-sm text-gray-600">
+            <p className="qualification-label">Account Recovery</p>
+            <h1 className="mt-1 font-display text-2xl font-bold text-text">Reset your password</h1>
+
+            <div className="mt-4 text-sm text-muted">
                 Forgot your password? No problem. Just let us know your email
                 address and we will email you a password reset link that will
                 allow you to choose a new one.
             </div>
 
             {status && (
-                <div className="mb-4 text-sm font-medium text-green-600">
+                <div className="mt-4 rounded-md bg-success-light px-4 py-3 text-sm font-medium text-success">
                     {status}
                 </div>
             )}
 
-            <form onSubmit={submit}>
+            <form onSubmit={submit} className="mt-6">
                 <TextInput
                     id="email"
                     type="email"

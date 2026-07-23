@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\ProductOrder;
 use App\Payments\ChargeRequest;
 use App\Payments\PaymentManager;
+use App\Services\ReferralService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,7 +19,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class BookstoreCheckoutController extends Controller
 {
-    public function __construct(private readonly PaymentManager $payments)
+    public function __construct(private readonly PaymentManager $payments, private readonly ReferralService $referrals)
     {
     }
 
@@ -83,6 +84,8 @@ class BookstoreCheckoutController extends Controller
         if ($product->isPhysical() && $product->stock !== null) {
             $product->decrement('stock');
         }
+
+        $this->referrals->rewardFirstPayment(Auth::user(), "Bookstore purchase: {$product->title}");
 
         return redirect()->route('bookstore.orders.receipt', $order->id);
     }

@@ -141,8 +141,8 @@ class AssessmentController extends Controller
 
     private function requireEnrollment(Course $course)
     {
-        $enrollment = $course->enrollments()->where('user_id', Auth::id())->first();
-        abort_unless($enrollment && $enrollment->status !== 'suspended', 403, 'You are not enrolled in this course.');
+        $enrollment = $course->enrollmentFor(Auth::user());
+        abort_unless($enrollment, 403, 'You are not enrolled in this course.');
 
         return $enrollment;
     }

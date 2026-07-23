@@ -7,13 +7,14 @@ use App\Models\Event;
 use App\Models\EventRegistration;
 use App\Payments\ChargeRequest;
 use App\Payments\PaymentManager;
+use App\Services\ReferralService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class EventRegistrationController extends Controller
 {
-    public function __construct(private readonly PaymentManager $payments)
+    public function __construct(private readonly PaymentManager $payments, private readonly ReferralService $referrals)
     {
     }
 
@@ -53,6 +54,10 @@ class EventRegistrationController extends Controller
             'gateway_reference' => $reference,
             'registered_at' => now(),
         ]);
+
+        if ($amountPaid > 0) {
+            $this->referrals->rewardFirstPayment(Auth::user(), "Event registration: {$event->title}");
+        }
 
         return back()->with('success', $status === 'waitlisted'
             ? "This event is at capacity — you've been added to the waiting list."

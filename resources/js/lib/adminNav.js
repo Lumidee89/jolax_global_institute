@@ -14,6 +14,8 @@ export function buildAdminNav(roles = []) {
         { label: 'Enquiries', href: route('admin.enquiries.index'), match: 'admin.enquiries.*', show: has('Super Administrator', 'Academic Administrator', 'Support Officer') },
         { label: 'Users', href: route('admin.users.index'), match: 'admin.users.*', show: has('Super Administrator') },
         { label: 'Enrolments & Payments', href: route('admin.enrollments.index'), match: 'admin.enrollments.*', show: has('Super Administrator', 'Academic Administrator', 'Finance Officer') },
+        { label: 'Subscriptions', href: route('admin.subscriptions.index'), match: 'admin.subscriptions.*', show: has('Super Administrator', 'Academic Administrator', 'Finance Officer') },
+        { label: 'Referrals', href: route('admin.referrals.index'), match: 'admin.referrals.*', show: has('Super Administrator', 'Academic Administrator', 'Finance Officer') },
         { label: 'Grading Centre', href: route('admin.grading.index'), match: 'admin.grading.*', show: has('Super Administrator', 'Academic Administrator', 'Assessor') },
         { label: 'Settings', href: route('admin.settings.index'), match: 'admin.settings.*', show: has('Super Administrator') },
     ];

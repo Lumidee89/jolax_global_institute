@@ -15,7 +15,7 @@ return new class extends Migration
             $table->text('description');
             $table->enum('type', ['webinar', 'masterclass', 'conference', 'workshop'])->default('webinar');
             $table->decimal('fee', 10, 2)->default(0);
-            $table->string('currency', 3)->default('NGN');
+            $table->string('currency', 3)->default('USD');
             $table->dateTime('starts_at');
             $table->dateTime('ends_at')->nullable();
             $table->string('location')->nullable(); // "Online" or a physical venue

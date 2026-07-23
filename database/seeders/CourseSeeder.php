@@ -45,7 +45,7 @@ class CourseSeeder extends Seeder
                 'duration_text' => $def['duration_text'],
                 'expected_hours' => $def['expected_hours'],
                 'fee' => $def['fee'],
-                'currency' => 'NGN',
+                'currency' => 'USD',
                 'status' => 'published',
                 'delivery_mode' => 'self_paced',
                 'progression_mode' => 'sequential',
@@ -159,7 +159,7 @@ class CourseSeeder extends Seeder
             'intended_participants' => 'Mid-to-senior professionals moving into institutional leadership roles, and founders formalising governance practice.',
             'duration_text' => '6 Weeks · Self-Paced',
             'expected_hours' => 18,
-            'fee' => 185000,
+            'fee' => 185,
             'modules' => [
                 [
                     'title' => 'Ethical Foundations',
@@ -288,7 +288,7 @@ class CourseSeeder extends Seeder
             'intended_participants' => 'Emerging and current leaders who want an intellectually rigorous foundation beneath their practice, and educators teaching leadership.',
             'duration_text' => '5 Weeks · Self-Paced',
             'expected_hours' => 15,
-            'fee' => 165000,
+            'fee' => 165,
             'modules' => [
                 [
                     'title' => 'Classical and Modern Foundations',
@@ -409,7 +409,7 @@ class CourseSeeder extends Seeder
             'intended_participants' => 'Leaders at any stage seeking clarity of identity and purpose, particularly those navigating transition or early burnout.',
             'duration_text' => '4 Weeks · Self-Paced',
             'expected_hours' => 12,
-            'fee' => 150000,
+            'fee' => 150,
             'modules' => [
                 [
                     'title' => 'Excavating Identity',

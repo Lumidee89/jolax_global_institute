@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('title');
             $table->text('description')->nullable();
             $table->decimal('fee', 10, 2)->default(0);
-            $table->string('currency', 3)->default('NGN');
+            $table->string('currency', 3)->default('USD');
             $table->unsignedInteger('duration_minutes')->default(30);
             $table->boolean('is_active')->default(true);
             $table->timestamps();

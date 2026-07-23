@@ -25,11 +25,18 @@ function Navbar() {
                     <img
                         src="/images/logo.png"
                         alt="Jolax Global Leadership Centre Logo"
-                        className="h-10 w-auto"
+                        className="h-20 w-20"
                     />
 
-                    <div className="font-display text-base font-bold leading-tight text-primary">
-                        Jolax Global Leadership Centre
+                    <div className="font-display text-primary">
+                        <h1 className="text-4xl font-black tracking-[0.22em] leading-none">
+                            Jolax
+                        </h1>
+
+                        <div className="mt-1 text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-primary/80 leading-tight">
+                            <div>Global Leadership</div>
+                            <div>Centre</div>
+                        </div>
                     </div>
                 </Link>
 

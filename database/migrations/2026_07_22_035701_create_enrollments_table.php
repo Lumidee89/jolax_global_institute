@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('course_id')->constrained()->cascadeOnDelete();
             $table->enum('status', ['active', 'completed', 'expired', 'suspended'])->default('active');
-            $table->enum('source', ['self', 'corporate', 'scholarship', 'complimentary', 'admin'])->default('self');
+            $table->enum('source', ['self', 'corporate', 'scholarship', 'complimentary', 'admin', 'subscription'])->default('self');
             $table->decimal('progress_percent', 5, 2)->default(0);
             $table->timestamp('enrolled_at')->useCurrent();
             $table->timestamp('access_expires_at')->nullable();

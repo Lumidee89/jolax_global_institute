@@ -19,9 +19,11 @@ class RegisteredUserController extends Controller
     /**
      * Display the registration view.
      */
-    public function create(): Response
+    public function create(Request $request): Response
     {
-        return Inertia::render('Auth/Register');
+        return Inertia::render('Auth/Register', [
+            'referralCode' => $request->query('ref'),
+        ]);
     }
 
     /**
@@ -35,12 +37,18 @@ class RegisteredUserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|lowercase|email|max:255|unique:'.User::class,
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'referral_code' => 'nullable|string',
         ]);
+
+        $referrer = $request->filled('referral_code')
+            ? User::where('referral_code', strtoupper($request->string('referral_code')->trim()))->first()
+            : null;
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'referred_by_user_id' => $referrer?->id,
         ]);
 
         $user->assignRole('Learner');

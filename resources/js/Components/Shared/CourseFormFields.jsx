@@ -118,7 +118,7 @@ export default function CourseFormFields({ data, setData, errors, thematicFields
                     </select>
                 </div>
                 <div>
-                    <label className="text-sm font-medium text-text">Fee (NGN, 0 = free)</label>
+                    <label className="text-sm font-medium text-text">Fee (USD, 0 = free)</label>
                     <input
                         type="number"
                         min="0"

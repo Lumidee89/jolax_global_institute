@@ -97,6 +97,36 @@ class Course extends Model
         return (float) $this->fee <= 0;
     }
 
+    /**
+     * The single source of truth for "does this user have access to this
+     * course" — an existing, non-suspended, non-expired Enrollment, or (if
+     * none exists yet) an active subscriber, in which case an Enrollment is
+     * lazily created here (source = 'subscription', no baked-in expiry —
+     * access is re-validated live against subscription status on every call
+     * rather than trusting a stored date, since there's no renewal webhook
+     * to keep a stored expiry in sync).
+     */
+    public function enrollmentFor(User $user): ?Enrollment
+    {
+        $enrollment = $this->enrollments()->where('user_id', $user->id)->first();
+
+        if ($enrollment && $enrollment->status !== 'suspended' && ! $enrollment->hasExpired()) {
+            return $enrollment;
+        }
+
+        if (! $enrollment && $user->hasActiveSubscription()) {
+            return $this->enrollments()->create([
+                'user_id' => $user->id,
+                'status' => 'active',
+                'source' => 'subscription',
+                'enrolled_at' => now(),
+                'access_expires_at' => null,
+            ]);
+        }
+
+        return null;
+    }
+
     public static function generateUniqueSlug(string $title): string
     {
         $base = Str::slug(str_replace(self::TITLE_PREFIX, '', $title));

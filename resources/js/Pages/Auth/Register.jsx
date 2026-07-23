@@ -5,12 +5,13 @@ import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 
-export default function Register() {
+export default function Register({ referralCode }) {
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
         email: '',
         password: '',
         password_confirmation: '',
+        referral_code: referralCode ?? '',
     });
 
     const submit = (e) => {
@@ -25,7 +26,10 @@ export default function Register() {
         <GuestLayout>
             <Head title="Register" />
 
-            <form onSubmit={submit}>
+            <p className="qualification-label">Get Started</p>
+            <h1 className="mt-1 font-display text-2xl font-bold text-text">Create your account</h1>
+
+            <form onSubmit={submit} className="mt-6">
                 <div>
                     <InputLabel htmlFor="name" value="Name" />
 
@@ -100,6 +104,20 @@ export default function Register() {
                         message={errors.password_confirmation}
                         className="mt-2"
                     />
+                </div>
+
+                <div className="mt-4">
+                    <InputLabel htmlFor="referral_code" value="Referral Code (optional)" />
+
+                    <TextInput
+                        id="referral_code"
+                        name="referral_code"
+                        value={data.referral_code}
+                        className="mt-1 block w-full"
+                        onChange={(e) => setData('referral_code', e.target.value)}
+                    />
+
+                    <InputError message={errors.referral_code} className="mt-2" />
                 </div>
 
                 <div className="mt-4 flex items-center justify-end">

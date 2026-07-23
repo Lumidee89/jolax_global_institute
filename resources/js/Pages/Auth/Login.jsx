@@ -25,13 +25,16 @@ export default function Login({ status, canResetPassword }) {
         <GuestLayout>
             <Head title="Log in" />
 
+            <p className="qualification-label">Welcome Back</p>
+            <h1 className="mt-1 font-display text-2xl font-bold text-text">Sign in to your account</h1>
+
             {status && (
-                <div className="mb-4 text-sm font-medium text-green-600">
+                <div className="mt-4 rounded-md bg-success-light px-4 py-3 text-sm font-medium text-success">
                     {status}
                 </div>
             )}
 
-            <form onSubmit={submit}>
+            <form onSubmit={submit} className="mt-6">
                 <div>
                     <InputLabel htmlFor="email" value="Email" />
 
